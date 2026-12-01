@@ -5,6 +5,7 @@ import {
   flags,
   hero,
   howItWorks,
+  mission,
   nav,
   notFoundPage,
   pilotBand,
@@ -126,7 +127,9 @@ test("home opens with the hero heading", async ({ page }) => {
 
 test("home shows its sections in CONTENT.md order, with Team only when shown", async ({ page }) => {
   await page.goto(home.path);
-  expect(await page.getByRole("heading", { level: 2 }).allInnerTexts()).toEqual([
+  // By the name screen readers get: the Mission title shows less or more than its name as it unfolds.
+  const expected = [
+    mission.heading,
     problem.heading,
     howItWorks.heading,
     evidenceChain.heading,
@@ -134,7 +137,12 @@ test("home shows its sections in CONTENT.md order, with Team only when shown", a
     buildings.heading,
     ...(flags.showTeam ? [team.heading] : []),
     pilotBand.heading,
-  ]);
+  ];
+  const headings = page.getByRole("heading", { level: 2 });
+  await expect(headings).toHaveCount(expected.length);
+  for (const [index, name] of expected.entries()) {
+    await expect(headings.nth(index)).toHaveAccessibleName(name);
+  }
 });
 
 test("every in-page link on home leads to a section", async ({ page }) => {

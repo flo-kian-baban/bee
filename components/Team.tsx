@@ -11,7 +11,7 @@ const initials = (name: string) =>
     .join("");
 
 /**
- * Home, section 7: the founders. Shown only when flags.showTeam is true. No
+ * Home, section 8: the founders. Shown only when flags.showTeam is true. No
  * photos until the founders consent, so each card shows their initials.
  */
 export function Team() {

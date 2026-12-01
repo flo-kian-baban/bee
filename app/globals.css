@@ -213,6 +213,152 @@
   }
 }
 
+/* The Mission title's unfold (DESIGN.md, Motion). The title is always laid
+   out as its words, "Building Energy Engine", centred, which gives it its
+   final height at every width. Where script runs and motion is allowed, it
+   first shows its short form, "BEE", in a layer over the hidden words. Once
+   the section is far enough into view, components/MissionMotion.tsx marks
+   the title data-unfolded: the words take the short form's place, each
+   folded to its initial and standing where its letter stood, and unfold one
+   after another, a step each.
+
+   In its step, a word's other letters show through a window that opens from
+   its initial: the window slides in from the left while the letters slide
+   back by as much, so they stand still in the word as its edge passes. The
+   initials still folded ride ahead of that edge, as close together as in the
+   short form. Every line stays centred on what it holds, so the words
+   already open move over as the next one opens. MissionMotion.tsx works out
+   where each word stands before each step (--unfold-x0 and -y0, then 1 and
+   2), from its own place. A word that ends on another line drops to it
+   first, then slides along it.
+
+   Each step opens with the drops, over its first 30%; the windows and the
+   moves along a line take from 15% of it to its end. Transform and opacity
+   only. As for reveal, the keyframes give only the start and fill
+   backwards. Without script, with reduced motion, or where the scripting
+   query is unknown, the title shows its words. */
+@keyframes unfold-ride {
+  /* Three steps, a third each. */
+  from {
+    translate: var(--unfold-x0, 0px) 0;
+    transform: translateY(var(--unfold-y0, 0px));
+  }
+  5% {
+    translate: var(--unfold-x0, 0px) 0;
+  }
+  10% {
+    transform: translateY(var(--unfold-y1, 0px));
+  }
+  33.333% {
+    translate: var(--unfold-x1, 0px) 0;
+    transform: translateY(var(--unfold-y1, 0px));
+  }
+  38.333% {
+    translate: var(--unfold-x1, 0px) 0;
+  }
+  43.333% {
+    transform: translateY(var(--unfold-y2, 0px));
+  }
+  66.667% {
+    translate: var(--unfold-x2, 0px) 0;
+    transform: translateY(var(--unfold-y2, 0px));
+  }
+  71.667% {
+    translate: var(--unfold-x2, 0px) 0;
+  }
+  76.667% {
+    transform: translateY(0);
+  }
+}
+
+@keyframes unfold-window {
+  from {
+    translate: -100% 0;
+  }
+}
+
+@keyframes unfold-letters {
+  from {
+    translate: 100% 0;
+    opacity: 0;
+  }
+}
+
+/* The title: its two layers share one grid cell. */
+@utility unfold-title {
+  display: grid;
+}
+@utility unfold-short {
+  grid-area: 1 / 1;
+  display: none;
+}
+@utility unfold-words {
+  grid-area: 1 / 1;
+}
+
+/* A word never breaks. Its initial and its window are boxes one line tall,
+   set on the line's top, so the window's clipping cannot move its baseline. */
+@utility unfold-word {
+  display: inline-block;
+  white-space: nowrap;
+}
+@utility unfold-initial {
+  display: inline-block;
+  vertical-align: top;
+}
+/* Clipped sideways only: descenders reach below the line. */
+@utility unfold-window {
+  display: inline-block;
+  vertical-align: top;
+  overflow-x: clip;
+}
+@utility unfold-letters {
+  display: inline-block;
+}
+
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  [data-unfold]:not([data-unfolded]) .unfold-short {
+    display: block;
+  }
+  [data-unfold]:not([data-unfolded]) .unfold-words {
+    visibility: hidden;
+  }
+
+  [data-unfold][data-unfolded] .unfold-word {
+    animation: unfold-ride calc(3 * var(--motion-unfold-step)) var(--ease-out) backwards;
+  }
+  /* Each word sets --unfold-index, its place in the order. */
+  [data-unfold][data-unfolded] :is(.unfold-window, .unfold-letters) {
+    animation-duration: calc(0.85 * var(--motion-unfold-step));
+    animation-timing-function: var(--ease-out);
+    animation-delay: calc((var(--unfold-index, 0) + 0.15) * var(--motion-unfold-step));
+    animation-fill-mode: backwards;
+  }
+  [data-unfold][data-unfolded] .unfold-window {
+    animation-name: unfold-window;
+  }
+  [data-unfold][data-unfolded] .unfold-letters {
+    animation-name: unfold-letters;
+  }
+}
+
+/* The Mission text (DESIGN.md, Motion, scroll text): its words wait in brand
+   at --scroll-text-rest and turn white, one after another, as the reader
+   scrolls them up the screen. components/MissionMotion.tsx marks the text
+   data-armed and sets each word's --lit, from 0 to 1, from the scroll
+   position alone; a word's --lit never falls. Only colour changes. Until the
+   text is armed, and so without script or with reduced motion, every word
+   is white. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-scroll-text][data-armed] [data-word] {
+    color: color-mix(
+      in srgb,
+      var(--color-text) calc(var(--lit, 0) * 100%),
+      color-mix(in srgb, var(--color-brand) var(--scroll-text-rest), transparent)
+    );
+  }
+}
+
 /* With reduced motion, every transition and animation is off, and so is
    smooth scrolling. The hero light hides itself (see hero-light below). */
 @media (prefers-reduced-motion: reduce) {
@@ -252,10 +398,11 @@
   padding-block: var(--section-padding);
 }
 
-/* The hero's height from 768px (DESIGN.md, Layout): 90% of the screen below
-   the nav, between a minimum and a maximum, so the top of the next section
-   shows and very tall screens do not leave it empty. Small viewport units, so
-   it does not jump as mobile browser bars move. Phones keep its natural height. */
+/* The hero's height from 768px (DESIGN.md, Layout): 70% of the screen below
+   the nav, between a minimum and a maximum, so the Mission title shows under
+   it on most screens and very tall screens do not leave it empty. Small
+   viewport units, so it does not jump as mobile browser bars move. Phones
+   keep its natural height. */
 @utility hero-height {
   @variant md {
     min-height: clamp(

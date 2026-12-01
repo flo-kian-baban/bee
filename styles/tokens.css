@@ -120,6 +120,7 @@
   --breakpoint-md: 48rem; /* 768px: the mobile menu below, desktop nav from here up */
   --breakpoint-lg: 64rem; /* 1024px */
   --container-*: initial;
+  --container-measure: 36rem; /* 576px: the Mission text, about 65 characters of lead type a line */
   --container-2xl: 42rem; /* 672px: Pilot text */
   --container-3xl: 48rem; /* 768px: hero subtext */
   --container-4xl: 56rem; /* 896px: Principles, hero headline */
@@ -131,10 +132,11 @@
   --nav-height: 80px;
 
   /* The hero's height from 768px: this share of the screen below the nav, so
-     the top of the next section shows, kept between the two heights. */
-  --hero-fill: 0.9;
-  --hero-min-height: 560px;
-  --hero-max-height: 880px;
+     the Mission title shows under it on most screens, kept between the two
+     heights. */
+  --hero-fill: 0.7;
+  --hero-min-height: 520px;
+  --hero-max-height: 720px;
 
   /* Shape. rounded-full (dots, badge) is built in. */
   --radius-*: initial;
@@ -199,6 +201,20 @@
   --flow-train: 25px; /* three dots, 4, 5 and 6px, 5px apart */
   --flow-glow: 8px;
 
+  /* The Mission title (DESIGN.md, Motion, unfold): once this share of its
+     section is in view, its three words unfold one after another, a step
+     each: 1.5s in all (app/globals.css, unfold). */
+  --unfold-at: 0.4;
+  --motion-unfold-step: 500ms;
+
+  /* The Mission text (DESIGN.md, Motion, scroll text): a word waits in brand
+     at this strength, and is white once the scroll has brought it this far
+     down the screen, as a share of the screen's height from its top. It
+     starts to turn a band before that: one line of lead type. */
+  --scroll-text-rest: 30%;
+  --scroll-text-line: 0.55;
+  --scroll-text-band: 28px;
+
   /* The pilot card: a glow at its top right, and a line along its top edge. */
   --pilot-glow-size: 288px;
   --pilot-glow-opacity: 0.05;
@@ -214,8 +230,9 @@
   /* Motion (DESIGN.md, Motion). Hover: 150ms for links and icons, 200ms for
      buttons, cards and tiles, on Stitch's easing; colour, background, border,
      box-shadow and transform only. Reveal, draw and tick run once, as an
-     element enters the viewport (app/globals.css). The Evidence chain's flow
-     is the only loop, so Tailwind's spin, ping, pulse and bounce are removed. */
+     element enters the viewport, and so does the Mission title's unfold
+     (app/globals.css). The Evidence chain's flow is the only loop, so
+     Tailwind's spin, ping, pulse and bounce are removed. */
   --ease-*: initial;
   --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
   --ease-out: cubic-bezier(0, 0, 0.2, 1); /* reveal and tick: the decelerating half of the standard curve */

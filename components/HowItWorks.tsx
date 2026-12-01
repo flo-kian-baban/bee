@@ -71,7 +71,7 @@ function Step({ number, title, action, text, icon: Icon, first = false, children
   );
 }
 
-/** Home, section 3: the product's three parts, each with a panel of what it handles. */
+/** Home, section 4: the product's three parts, each with a panel of what it handles. */
 export function HowItWorks() {
   const { collect, calculate, deliver } = howItWorks;
 

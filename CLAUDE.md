@@ -54,7 +54,7 @@ Build rules live only in these files and this one. Kian keeps the master decisio
    - "estimate" in any form: "estimate", "estimated", "estimates", "estimating" or "estimation";
    - "accurate" or "accuracy", until accuracy is validated;
    - an offer of a free audit ("free audit");
-   - "Bee", "Colony" or "Honey", the product's internal names ("B.E.E." itself is fine);
+   - "Bee", "Colony" or "Honey", the product's internal names ("B.E.E." itself is fine; so is "BEE" in the Mission title, in capitals, and only there);
    - invented client names, logos, testimonials, statistics, legal names, domains, addresses or phone numbers.
 
    Illustrative example panels may appear only in the Problem, How it works and Evidence chain sections, and each of those sections shows a small "Illustrative example" label. Their values may only be generic example data: equipment ratings, units, dates, masked account numbers, file names and formula errors. Never accuracy, savings, cost, emissions-reduction, compliance or statistical figures; no percentages; no real names, addresses or coordinates.
@@ -116,7 +116,13 @@ next.config.ts          security headers and the noindex header
 
 ## Key behaviours
 
-- **Evidence chain (Home).** Seven steps that converge: 01 → 04; 02 → 05; 03, 04 and 05 → 06; then 06 → 07 (CONTENT.md, section 4).
+- **Mission (Home).** Directly under the hero, above the Problem section: a title and two paragraphs, all centred, on bg, with no card and no border (CONTENT.md, section 2). It has no nav link: the nav stays at four.
+  - Title (DESIGN.md, Motion, unfold): it starts as "BEE" in brand yellow and, once about 40% of the section is in view, unfolds into "Building Energy Engine", one word after another, in 1.5 seconds, once. The initials end in brand yellow, the rest in white. It is always laid out as its three words, so its final height is reserved at every width and nothing below it moves.
+  - Screen readers get the title once, as "BEE, Building Energy Engine", whatever it shows.
+  - Text (DESIGN.md, Motion, scroll text): each word waits in brand yellow at 30% and turns white as the reader scrolls it up to about the middle of the screen, driven by the scroll position alone. One way only: a white word stays white. Native scrolling: no scroll-jacking, no pinning; the scroll listener is passive and batched once a frame. Real text in the DOM, in plain paragraphs.
+  - With reduced motion or without JavaScript: the title shows its three words and the text is white.
+  - Its motion runs from `components/MissionMotion.tsx`, with no animation library.
+- **Evidence chain (Home).** Seven steps that converge: 01 → 04; 02 → 05; 03, 04 and 05 → 06; then 06 → 07 (CONTENT.md, section 5).
   - From 1024px: seven pointy-top hexagon cells on a true honeycomb in three rows: 01 and 04 on top; 03, 06 and 07 in the middle; 02 and 05 below, with the top and bottom rows half a cell left of the middle one. Every connector points right, from a lower number to a higher one. 06 keeps a yellow hub outline. Cells are 272px wide and 80px apart at full size; from 1024 to 1440px the whole comb, text included, scales in proportion with its column.
   - Each cell holds its number and action word, title, text and value tag on one fixed grid, so the lines in each row of cells align. No separate detail panel.
   - Below 1024px: a vertical list in number order, its hexagon number badges on a dotted rail.
@@ -124,7 +130,7 @@ next.config.ts          security headers and the noindex header
   - The flow runs only while the section is on screen, and a "Pause animation" / "Play animation" button in the section header stops and restarts it.
   - Hovering, focusing or tapping a cell lights the cells and connectors upstream of it, without motion. Cells are buttons, in step order.
   - With reduced motion: no moving dots, static lines only, and no pause button.
-- **Scroll motion.** Reveal, draw and tick (DESIGN.md, Motion) run once, as an element enters the viewport, driven by one shared IntersectionObserver in `components/Reveal.tsx`, which also runs the Evidence chain's flow only while it is in view. CSS only otherwise; no animation library. No infinite animations, and nothing moves for more than 5 seconds, except the Evidence chain's flow, which has a pause button. With reduced motion, every element shows its final state and nothing moves.
+- **Scroll motion.** Reveal, draw and tick (DESIGN.md, Motion) run once, as an element enters the viewport, driven by one shared IntersectionObserver in `components/Reveal.tsx`, which also runs the Evidence chain's flow only while it is in view. The Mission title's unfold runs once too. CSS only otherwise; no animation library. No infinite animations, and nothing moves for more than 5 seconds. Two exceptions: the Evidence chain's flow, which has a pause button, and the Mission text, whose colour follows the scroll position for as long as the reader scrolls through it. With reduced motion, every element shows its final state and nothing moves.
 - **Hero.** A honeycomb built from the logo's hexagon geometry (inline SVG, yellow strokes at 4–6% opacity), with one soft radial yellow glow behind the headline. On desktop, a pointer-driven light brightens the cells around the pointer (DESIGN.md, Motion); on touch screens and with reduced motion, the honeycomb is static. No canvas, no particles, no looping animation.
 - **Pilot form.** Validate on both the client and the server.
   - States: idle, submitting (button disabled), success (the form is replaced by the success message from CONTENT.md), error (the message from CONTENT.md, form data kept).
@@ -181,7 +187,7 @@ Each milestone ends with a short report: what was built, `TODO(copy)` items and 
 | Core Web Vitals (lab) | LCP under 2.5s, CLS under 0.1, INP under 200ms |
 | Keyboard | Every interactive element reachable, with a visible focus ring |
 | Reduced motion | No animation runs while `prefers-reduced-motion: reduce` is set |
-| Claims test | Playwright reads the visible text (`innerText`) of Home and Pilot. The test fails on any banned term in rule 2 (whole words, case-insensitive) or on the pattern `\d+\s?%` |
+| Claims test | Playwright reads the visible text (`innerText`) of Home and Pilot. The test fails on any banned term in rule 2 (whole words, case-insensitive) or on the pattern `\d+\s?%`. One exception: "BEE", in capitals, in the Mission title |
 | Console | No errors or warnings in production builds |
 | Layout | At 375, 768, 1024, 1280 and 1440px: no horizontal scroll, and no content outside its card or panel. Body text 16px or larger; tap targets 44px or larger |
 

@@ -8,7 +8,7 @@ import { problem, sectionIds } from "@/content/site";
 
 const icons = { photos: Camera, bills: Receipt, records: Wrench, spreadsheets: Sheet };
 
-/** Home, section 2: where building energy data lives today. */
+/** Home, section 3: where building energy data lives today. */
 export function Problem() {
   return (
     <section

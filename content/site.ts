@@ -89,6 +89,31 @@ export const hero = {
   secondaryCta: { label: "See how it works", href: `#${sectionIds.howItWorks}` },
 };
 
+/** The words the Mission title unfolds into, one from each letter of its short form. */
+const missionWords = ["Building", "Energy", "Engine"] as const;
+const missionShort = missionWords.map((word) => word[0]).join("");
+
+/**
+ * Home, section 2: the name spelled out, then the mission and the vision. [D]
+ * The title is the one place the name is written without its dots, whatever
+ * BRAND says: there it stands for the three words (CLAUDE.md, rule 2).
+ */
+export const mission = {
+  title: {
+    /** What the title shows until it unfolds: "BEE". */
+    short: missionShort,
+    /** What it unfolds into, each word after its own letter. */
+    words: missionWords,
+  },
+  /** The title as screen readers hear it, once, whatever the title shows. */
+  heading: `${missionShort}, ${missionWords.join(" ")}`,
+  // [D] The mission, then the vision.
+  paragraphs: [
+    "Energy audits still run on notebooks, camera rolls and spreadsheets. An engineer walks the building, then rebuilds everything by hand into calculations and a report. Along the way, the link between each number and the nameplate, bill or reading behind it gets lost, and the next audit starts from zero. We exist to change that. Our mission is to take the repetitive work out of building energy audits, so engineers spend their time on judgment and every number traces back to its source.",
+    "Our vision is an energy record for every building that outlasts a single audit: its equipment, utility history, calculations and measures in one place, kept current as equipment is replaced and projects are completed. Owners and managers get results they can use for budgets, incentives and certification, and can come back to when plans change. An engineer reviews every result before it reaches them.",
+  ],
+};
+
 /** The product's words for where a value comes from (DESIGN.md, Value tag). */
 export const valueTags = {
   observed: "Observed",
@@ -104,7 +129,7 @@ export type ValueTagKind = keyof typeof valueTags;
  */
 export const exampleLabel = "Illustrative example";
 
-/** Home, section 2. The panels hold generic example data, as its label says. */
+/** Home, section 3. The panels hold generic example data, as its label says. */
 export const problem = {
   eyebrow: "Today",
   heading: "Building energy data is scattered.",
@@ -175,7 +200,7 @@ export const problem = {
 } as const;
 
 /**
- * Home, section 3: the product's three parts, each a card with its number,
+ * Home, section 4: the product's three parts, each a card with its number,
  * title and action word. The panels hold example data, as its label says.
  */
 export const howItWorks = {
@@ -230,7 +255,7 @@ type EvidenceStep = {
   from: StepNumber[];
 };
 
-/** Home, section 4. Its values are illustrative, as its label says. */
+/** Home, section 5. Its values are illustrative, as its label says. */
 export const evidenceChain: {
   eyebrow: string;
   heading: string;
@@ -316,7 +341,7 @@ export const evidenceChain: {
 
 type Principle = { title: string; tags: ValueTagKind[]; text: string };
 
-/** Home, section 5. A principle may have no value tag. */
+/** Home, section 6. A principle may have no value tag. */
 export const principles: { heading: string; lead: string; items: Principle[] } = {
   heading: `Engineers decide. ${BRAND} does the groundwork.`, // [D]
   lead: `${BRAND} is designed so that:`,
@@ -344,7 +369,7 @@ export const principles: { heading: string; lead: string; items: Principle[] } =
   ],
 };
 
-/** Home, section 6: who B.E.E. is built for first, why owners start an audit, and what follows. */
+/** Home, section 7: who B.E.E. is built for first, why owners start an audit, and what follows. */
 export const buildings = {
   eyebrow: "Who it's for", // [D]
   heading: "Built first for offices and multi-unit residential buildings.", // [D]
@@ -377,7 +402,7 @@ export const buildings = {
   },
 };
 
-/** Home, section 7, shown only when flags.showTeam is true. The titles are approved. */
+/** Home, section 8, shown only when flags.showTeam is true. The titles are approved. */
 export const team = {
   eyebrow: "Founders", // [D]
   heading: "Team",
@@ -391,7 +416,7 @@ export const team = {
 /** The buildings the pilot starts with: the pilot band and the Pilot page. Never mention a free audit. */
 const pilotFocus = "We're starting with mid- and high-rise residential buildings."; // [D]
 
-/** Home, section 8. */
+/** Home, section 9. */
 export const pilotBand = {
   heading: `Help shape ${BRAND} on real buildings.`,
   text: "We are looking for building owners, property managers and engineering firms to join our pilot program.",

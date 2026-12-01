@@ -55,7 +55,7 @@ Ratios are measured (WCAG 2.x).
 
 | Token | Value | Use | On bg | On bg-alt | On card-low | On card |
 |---|---|---|---|---|---|---|
-| bg | #111112 | Page background: hero, How it works, Principles, Team | n/a | n/a | n/a | n/a |
+| bg | #111112 | Page background: hero, Mission, How it works, Principles, Team | n/a | n/a | n/a | n/a |
 | bg-alt | #0B0B0C | Problem, Evidence chain, Who it's for and Pilot sections; footer; panels inside cards | n/a | n/a | n/a | n/a |
 | card-low | #161618 | Problem and How it works cards; icon tiles; status chips; the Who it's for audit row and planned-next tiles | n/a | n/a | n/a | n/a |
 | card | #1C1C1F | Evidence nodes, principles, primary building tiles, Team and pilot cards; badge; secondary button | n/a | n/a | n/a | n/a |
@@ -64,7 +64,7 @@ Ratios are measured (WCAG 2.x).
 | chip | #27272A | Chip fill | n/a | n/a | n/a | n/a |
 | chip-border | #3F3F46 | Chip border; Evidence chain connectors off the trail | 1.81 | 1.88 | 1.73 | 1.63 |
 | control-border | #6B6B70 | Input, checkbox and select borders, which need 3:1. Not in Stitch, which has no form. | 3.56 | 3.71 | 3.41 | 3.21 |
-| text | #FFFFFF | Headings, card titles, button labels | 18.87 | 19.67 | 18.07 | 17.00 |
+| text | #FFFFFF | Headings, card titles, button labels; the Mission text | 18.87 | 19.67 | 18.07 | 17.00 |
 | text-body | #E4E4E7 | Default text colour | 14.87 | 15.50 | 14.24 | 13.40 |
 | text-soft | #D4D4D8 | Badge, values inside panels, chip text (10.08 on chip) | 12.77 | 13.31 | 12.23 | 11.50 |
 | text-secondary | #A1A1AA | Descriptions, supporting text, eyebrows, nav and footer links (5.81 on chip) | 7.36 | 7.68 | 7.05 | 6.63 |
@@ -77,7 +77,7 @@ Ratios are measured (WCAG 2.x).
 
 Opacity steps Stitch uses:
 - divider at 70% (borders of sections, the nav and card headers) and 60% (the footer's bottom row, rows inside panels);
-- brand at 50% (card borders on hover), 40% (borders on hover for principles, building tiles, Team and pilot cards), 20% (text selection, with brand text) and 5% (glows);
+- brand at 50% (card borders on hover), 40% (borders on hover for principles, building tiles, Team and pilot cards), 30% (words of the Mission text the reader has not reached; see Motion, scroll text), 20% (text selection, with brand text) and 5% (glows);
 - bg at 80% (nav), card at 90% (badge) and 80% (secondary button), card-low at 90% (Problem cards).
 
 Not used from Stitch:
@@ -99,7 +99,7 @@ Sizes are px, as size/line height. Where a style changes with width, the later c
 
 | Style | Font | Base | From 640px | From 1024px | Weight | Tracking | Use |
 |---|---|---|---|---|---|---|---|
-| display | Space Grotesk | 36/40.32 | 60/60 | 68/68 | 600 | −0.025em | Hero headline |
+| display | Space Grotesk | 36/40.32 | 60/60 | 68/68 | 600 | −0.025em | Hero headline; the Mission title |
 | h2-lg | Space Grotesk | 30/36 | 48/48 | | 500 | −0.025em | Problem and How it works headings |
 | h2 | Space Grotesk | 30/36 | 36/40 | | 500 | −0.025em | Other section headings |
 | h3 | Space Grotesk | 24/32 | | | 500 | 0 | How it works, Who it's for primary and Team card titles |
@@ -107,7 +107,7 @@ Sizes are px, as size/line height. Where a style changes with width, the later c
 | title | Space Grotesk | 18/28 | | | 500 | 0 | Principles; Evidence chain step titles in the list below 1024px; the Who it's for audit row's title |
 | cell | Space Grotesk | 16/22 | | | 500 | 0 | Evidence chain step titles in the comb, up to two lines |
 | body-lg | Inter | 16/26 | 18/28 | | 400 | 0 | Hero subtext |
-| lead | Inter | 18/28 | | | 400 | 0 | Section leads |
+| lead | Inter | 18/28 | | | 400 | 0 | Section leads; the Mission text |
 | body | Inter | 16/26 | | | 400 | 0 | Every paragraph |
 | base | Inter | 16/24 | | | 400 | 0 | Default for text with no style |
 | small | Inter | 14/20 | | | 400; 500 when active | 0 | Nav and footer links |
@@ -125,14 +125,14 @@ Sizes are px, as size/line height. Where a style changes with width, the later c
 
 - Spacing: a 4px base. Stitch uses 4, 6, 8, 10, 12, 14, 16, 20, 24, 28, 32, 40, 48, 56, 64, 80, 96, 112 and 128.
 - Breakpoints: 640px, 768px and 1024px.
-- Content widths: 1280px (Problem; How it works; the nav and footer, whose logo and button line up with this column), 1152px (Evidence chain, Who it's for, Team, Pilot), 896px (Principles; the hero headline), 768px (the hero subtext), 672px (the Pilot text).
+- Content widths: 1280px (Problem; How it works; the nav and footer, whose logo and button line up with this column), 1152px (Evidence chain, Who it's for, Team, Pilot), 896px (Principles; the hero headline; the Mission title), 768px (the hero subtext), 672px (the Pilot text), 576px (the Mission text: about 65 characters of lead type a line).
 - Side padding: 24px, and 48px from 1024px, on sections, the nav and the footer alike.
-- Section padding, top and bottom, at every width: hero 96px (128px from 640 to 767px); Problem 96px; How it works, Evidence chain, Principles, Who it's for and Team 112px; Pilot 80px; footer 64px.
+- Section padding, top and bottom, at every width: hero 80px (96px from 640 to 767px); Problem 96px; Mission, How it works, Evidence chain, Principles, Who it's for and Team 112px; Pilot 80px; footer 64px.
 - Nav height: 80px.
-- Hero height: on phones, its content's. From 768px, at least 90% of the screen below the nav (`svh` units), never under 560px or over 880px, with its content centred vertically, so the top of the Problem section shows below it. Its 96px padding is then the least space above and below the content.
+- Hero height: on phones, its content's. From 768px, at least 70% of the screen below the nav (`svh` units), never under 520px or over 720px, with its content centred vertically, so the Mission title shows below it on most screens and a short scroll unfolds it. Its 80px padding is then the least space above and below the content.
 - Hero headline: from 1024px it breaks after "Every Building.", so the second line reads "Better Energy Intelligence."; below that it wraps by itself, balanced.
-- From a section header to its content: 48px (Problem, Evidence chain, Who it's for, Team), 56px (How it works), 40px (Principles).
-- Grid gaps: 24px (Problem), 32px (How it works, Team), 16px (Principles), 20px (Who it's for: its primary tiles and the audit row below them; 12px between the planned-next tiles, which sit 48px below). The Evidence chain's cells are 272px wide and 80px apart at full size (Components, Evidence chain).
+- From a section header to its content: 48px (Mission, Problem, Evidence chain, Who it's for, Team), 56px (How it works), 40px (Principles).
+- Grid gaps: 24px (Problem; the Mission paragraphs), 32px (How it works, Team), 16px (Principles), 20px (Who it's for: its primary tiles and the audit row below them; 12px between the planned-next tiles, which sit 48px below). The Evidence chain's cells are 272px wide and 80px apart at full size (Components, Evidence chain).
 - Card padding: 24px, 28px from 1024px (Problem); 28px (How it works); 24px (principles, the Who it's for audit row); 32px (Who it's for primary tiles, Team); 12px 16px (planned-next tiles); 40px, 56px from 768px (pilot card). Panels inside cards: 16px; 20px in the Site photos viewfinder, as in Stitch.
 - From 1024 to 1279px, where its three cards are narrowest, How it works takes 20px at the sides of its cards and 12px at the sides of their panels, so the panel rows fit. From 1280px it is back to 28px and 16px.
 - Tap targets: 44px or larger (CLAUDE.md), so the nav button is 44px tall where Stitch has 36–40px.
@@ -183,18 +183,33 @@ Backdrop blur: 24px behind the nav; 12px behind the badge and the secondary butt
 | reveal | 400ms, ease-out; 60ms stagger | Opacity 0 → 1 and translateY 12px → 0 | Once, as an element enters the viewport |
 | draw | 800ms, ease-standard | stroke-dashoffset to 0 | Once, as a line enters the viewport |
 | tick | 200ms, ease-out; the first 400ms after its list enters, then 300ms apart | A dashed circle gives way to a check and "Captured" | Once, as the input list enters the viewport |
+| unfold | 1.5s in all: three steps of 500ms, one for each word, ease-out | A word's letters appear from its initial, left to right, by transform and opacity; the other words move over to keep each line centred | Once, when about 40% of the Mission section is in view |
+| scroll text | No timing: it follows the scroll position | Colour, from brand at 30% to white, word by word | While the reader scrolls the Mission text up the screen; one way only |
 | flow | A 4.5s cycle. Each connector's leg takes 1s, linear, and legs start 1.15s apart; a step lights over 250ms, holds 350ms and fades over 700ms, ease-standard | A train of three dots crosses each connector; 06 and 07 light as the dots reach them | In a loop, only while the Evidence chain is in view and not paused |
 
 - **Hover:** card borders turn brand at 50% (40% on principles, building tiles, Team and pilot cards, as in Stitch); icons not already in brand turn brand; Problem and How it works cards deepen their shadow; the primary building tiles rise 4px, and the smaller planned-next tiles stay where they are.
-- **Reveal:** section headers and cards in Home sections 2 to 8. Elements that enter together follow one another 60ms apart, in page order. The hero is not revealed: it is in view on arrival.
+- **Reveal:** section headers and cards in Home sections 3 to 9. Elements that enter together follow one another 60ms apart, in page order. The hero is not revealed: it is in view on arrival.
 - **Draw:** the How it works line joining 01, 02 and 03, from 1024px. A line behind cards waits until the cards entering with it have faded in (the reveal plus four staggers), so it never shows through them.
 - **Tick:** the five inputs in the Field app panel, one by one.
+- **Unfold:** the Mission title only. It starts as "BEE", in brand, centred, and unfolds into "Building Energy Engine": B into Building, then E into Energy, then E into Engine, a step each.
+  - In its step, a word's other letters appear from its initial, left to right, as if a window opened over them: they stand still in the word, and only the window's edge moves. The initials still folded ride ahead of that edge, as close together as in "BEE".
+  - Every line stays centred on what it holds, so the words already open move over as the next one opens.
+  - Where the title wraps, an initial that ends on another line drops to it first, then slides along it: on phones the second E drops to the second line as "Energy" opens.
+  - Each step opens with the drops, over its first 30%; the windows and the moves along a line take from 15% of it to its end.
+  - The title is always laid out as its three words, so it has its final height from the start at every width, and nothing below it moves. The initials end in brand and the other letters in white.
+  - It starts once about 40% of the section is in view; on a screen too short to hold that much of the section, once the section fills three quarters of the screen. It plays once.
+- **Scroll text:** the Mission text only, and the second exception to the rule that scroll motion plays once, beside the flow; Kian asked for it. Its words wait in brand at 30% and turn white, one after another, as the reader scrolls them up the screen.
+  - The scroll position alone drives it, with no timer: a word starts to turn one line (28px) before the reading line, 55% of the way down the screen, and is white when it reaches it. A line's words turn from left to right as the line crosses, so every word is white by about the middle of the screen, and people read white text.
+  - One way only: a word that has turned white stays white when the reader scrolls back up. Words in view as the page loads are white from the start, so nothing in view changes colour unasked.
+  - Scrolling stays the browser's own: no scroll-jacking and no pinning. The scroll listener is passive and only asks for a frame; each frame writes the few words that are turning, and the listener is removed once every word is white.
+  - The text is real text: each word sits in a span, the spaces between them stay text, and screen readers read plain paragraphs.
+  - Contrast: a waiting word measures about 2.3:1 on bg, below the 4.5:1 that AA asks of text, until the scroll brings it to the reading line. Every word is white (18.87:1) with reduced motion, without script, and once read.
 - **Flow:** the Evidence chain only, and the one exception to the rule against loops, which Kian approved. The dotted connectors stay as the base. Over them, a train of three brand dots, 6, 5 and 4px with the lead brightest, each glowing, crosses each connector. Each cycle: 01→04, 02→05 and 03→06 together; then 04→06 and 05→06, and 06's outline lights; then 06→07, and 07's outline lights; then a rest. Below 1024px the list runs the same cycle down its rail: the segments below 01, 02 and 03, then below 04 and 05, then below 06. The dots move by transform (translate) keyframes alone, at a linear pace, with no script per frame; each train is clipped to the gap between the walls it joins, so it enters one cell's wall and leaves into the next. The dots run only while the section is in view. The "Pause animation" button in the section header stops them where they are, and "Play animation" starts them again.
-- **How it runs:** one IntersectionObserver for the page (`components/Reveal.tsx`); each element starts once it is 10% of the viewport's height inside it, then is no longer watched. The Evidence chain's flow stays watched: the observer marks it in view while it is, and CSS sets its animation-play-state from that. Elements in view or above it when the page loads keep their final state, and so does everything when script does not run. CSS runs the motion; no animation library.
+- **How it runs:** one IntersectionObserver for the page (`components/Reveal.tsx`); each element starts once it is 10% of the viewport's height inside it, then is no longer watched. The Evidence chain's flow stays watched: the observer marks it in view while it is, and CSS sets its animation-play-state from that. Elements in view or above it when the page loads keep their final state, and so does everything when script does not run. The Mission section has its own script (`components/MissionMotion.tsx`), because its text follows the scroll position: one passive scroll listener, batched once a frame, which also starts the title's unfold. The title's short form is set in CSS, where script runs and motion is allowed (the `scripting` media query), so it shows "BEE" from the first paint; a browser that does not know that query shows the words. CSS runs the motion; no animation library.
 - **Press:** primary buttons scale to 0.98.
 - In-page links scroll smoothly.
-- No infinite animations, and nothing moves for more than 5 seconds, with one exception: the Evidence chain's flow, which loops only while its section is in view and which its pause button stops (WCAG 2.2.2). Stitch has five looping animations. The flow takes the place of one, the dashes flowing along its Evidence chain lines; the others are not used: the badge dot's ping, pulsing dots, the dashes along the How it works line, the honeycomb's breathing, and the bee particles.
-- With `prefers-reduced-motion: reduce`, every element shows its final state, and every transition, animation, smooth scrolling and the hero light are off. The Evidence chain keeps its dotted connectors, with no dots moving and nothing lighting, and hides its pause button.
+- Scroll motion plays once, there are no infinite animations, and nothing moves for more than 5 seconds, with two exceptions. The Evidence chain's flow loops, only while its section is in view, and its pause button stops it (WCAG 2.2.2). The Mission text's colour follows the scroll position for as long as the reader scrolls through it: nothing changes unless the reader scrolls, and it never loops or runs back. Stitch has five looping animations. The flow takes the place of one, the dashes flowing along its Evidence chain lines; the others are not used: the badge dot's ping, pulsing dots, the dashes along the How it works line, the honeycomb's breathing, and the bee particles.
+- With `prefers-reduced-motion: reduce`, every element shows its final state, and every transition, animation, smooth scrolling and the hero light are off. The Mission title shows its three words and its text is white, as they are when script does not run. The Evidence chain keeps its dotted connectors, with no dots moving and nothing lighting, and hides its pause button.
 
 ### Hero light
 
@@ -239,6 +254,12 @@ Differences from Stitch's canvas version:
 
 **"Illustrative example" label**: card fill, 1px divider border, chip radius, 6px 14px padding, label type in text-secondary, after a 6px brand dot. Beside the heading of every section with example panels: Problem, How it works and Evidence chain (CLAUDE.md, rule 2).
 
+**Mission** (not from Stitch): the name spelled out, then the mission and the vision (CONTENT.md, section 2), on bg, straight under the hero, with no card and no border.
+- A 896px column, everything centred. The title in display type: "Building Energy Engine", its initials in brand and the rest in white; until it unfolds (Motion, unfold), "BEE" in brand. It is one line wherever it fits. On phones under about 430px wide, and from 640 to about 680px, where the type is larger, it wraps to two: "Building Energy", then "Engine".
+- 48px below it, the text: two paragraphs in lead type, white, 24px apart, in a 576px column, about 65 characters a line. Its words turn white as the reader scrolls (Motion, scroll text).
+- For screen readers the title is one line, "BEE, Building Energy Engine", read once: the two layers that draw it are hidden from them.
+- No eyebrow, no "Illustrative example" label, and no nav link.
+
 **Problem card**:
 - Header, on a divider at 70%: the icon in brand, the title in label type at 500, and its value tag; on the right, the source tag (SRC 01 to SRC 04) in text-secondary and a format chip. Below 1024px the header wraps.
 - The example panel, which grows so the cards in a row share their height: Site photos, a viewfinder with 2px brand corner reticles at 70%, the photo's tag, a line drawing of a boiler and a dashed equipment tag; Utility bills, a 12-month line in text-secondary at 70% with brand dots and no axis numbers, the missing month dashed in warning, with a dashed tick and its label under it; Equipment records, a two-column list of ratings in a bg box; Spreadsheets and reports, rows of metric, status chip and formula.
@@ -256,7 +277,7 @@ Differences from Stitch's canvas version:
 - Below them, the audit row: card-low, divider border, container radius, 24px padding, shadow-md. Its title (title type), then four items in one, two (from 640px) or four (from 1024px) columns, each a 36px icon tile (bg-alt, icon in brand) beside its text (body, text-body).
 - Then, smaller and quieter, "Planned next": a label in text-secondary, then the six building types in one, two (from 640px) or three (from 1024px) columns of compact tiles: card-low, divider border, container radius, 12px 16px padding, an 18px icon and the name (base type), both in text-secondary.
 
-**Evidence chain** (not from Stitch, which has a row of four cards): seven steps that converge on a model and its review (CONTENT.md, section 4), as cells of a comb, the honeycomb of the logo and the hero.
+**Evidence chain** (not from Stitch, which has a row of four cards): seven steps that converge on a model and its review (CONTENT.md, section 5), as cells of a comb, the honeycomb of the logo and the hero.
 - From 1024px, the comb: seven regular pointy-top hexagon cells, the logo's shape, on a true honeycomb, in three rows: 01 and 04 on top; 03, 06 and 07 in the middle; 02 and 05 below. The top and bottom rows sit half a cell left of the middle one, so every connector points right, from a lower number to a higher one: 01→04, 02→05, 03→06, 04→06, 05→06 and 06→07.
 - At full size the cells are 272px wide and 80px apart all round (`--comb-cell`, `--comb-gap`), and the comb is 1152 × 924px, the width of its column. In a narrower column, from 1024 to 1247px, the whole comb scales down with it, text included: to 0.81 at 1024px.
 - Each cell holds, on one grid: its number in brand and its action word (label type, at 500), its title (cell type, two lines at most), its text (body, balanced, four lines at most) and its value tag. Every cell reserves two title lines, so the lines in each row of cells align: the rows are 16, 44, 104 and 22px tall and 6, 4 and 8px apart, with the title and text in a 236px column. Nothing comes within 12px of a wall. To keep that clearance for the widest label ("05 Normalize"), the widest tag ("Awaiting review") and the longest one-line titles, the grid sits 9px above the cell's centre, and a one-line title takes the second title line, next to its text. Step 04's title breaks after "Rated input:".

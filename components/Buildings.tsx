@@ -21,7 +21,7 @@ const reasonIcons = [Award, HandCoins, Target, CalendarRange];
 const plannedIcons = [Landmark, School, Hotel, Store, Warehouse, Volleyball];
 
 /**
- * Home, section 6: who B.E.E. is built for. The two building types it serves
+ * Home, section 7: who B.E.E. is built for. The two building types it serves
  * first, as large tiles; why owners start an audit; and, smaller and quieter,
  * the building types planned next.
  */

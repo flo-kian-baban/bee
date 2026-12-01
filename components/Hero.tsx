@@ -8,7 +8,7 @@ export function Hero() {
   const [firstLine, secondLine] = hero.headlineLines;
   const [before, after] = secondLine.split(hero.headlineHighlight);
 
-  // From 768px the hero fills most of the screen below the nav and centres its
+  // From 768px the hero fills 70% of the screen below the nav and centres its
   // content (the hero-height utility); on phones it keeps its natural height.
   return (
     <section
@@ -18,7 +18,7 @@ export function Hero() {
       <Honeycomb className="absolute inset-0 -z-10 size-full" />
       <HeroLight />
 
-      <div className="section-x flex flex-col items-center py-24 text-center sm:max-md:py-32">
+      <div className="section-x flex flex-col items-center py-20 text-center sm:max-md:py-24">
         <Badge>{hero.badge}</Badge>
 
         {/* The space between the lines stays in the text, so the heading reads

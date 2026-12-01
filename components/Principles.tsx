@@ -7,7 +7,7 @@ import { principles } from "@/content/site";
 // review, decisions that can be revisited.
 const icons = [Tag, Route, UserCheck, History];
 
-/** Home, section 5: how B.E.E. keeps engineers in charge of every decision. */
+/** Home, section 6: how B.E.E. keeps engineers in charge of every decision. */
 export function Principles() {
   return (
     <section aria-labelledby="principles-heading" className="section-x section-y">

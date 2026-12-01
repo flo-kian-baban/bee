@@ -1,7 +1,7 @@
 import { Button } from "@/components/Button";
 import { flags, pilotBand } from "@/content/site";
 
-/** Home, section 8: the call to apply for the pilot. */
+/** Home, section 9: the call to apply for the pilot. */
 export function PilotBand() {
   return (
     // Without the Team section, Buildings sits directly above, and its border already divides the two.

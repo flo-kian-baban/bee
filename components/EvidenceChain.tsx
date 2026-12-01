@@ -3,7 +3,7 @@ import { SectionHeading } from "@/components/SectionHeading";
 import { evidenceChain, sectionIds } from "@/content/site";
 
 /**
- * Home, section 4: how a draft finding traces back to its sources. Seven
+ * Home, section 5: how a draft finding traces back to its sources. Seven
  * steps converge on a model and its review, and dots flow along the
  * connectors between them (components/EvidenceFlow.tsx).
  */

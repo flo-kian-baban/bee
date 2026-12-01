@@ -2,8 +2,9 @@ import { expect, type Page } from "@playwright/test";
 
 /**
  * Scrolls through the whole page, so every element marked data-reveal enters
- * the viewport and runs its motion (DESIGN.md, Motion), waits until all of it
- * has ended, and scrolls back to the top. The Evidence chain's flow, which
+ * the viewport and runs its motion (DESIGN.md, Motion), the Mission title
+ * unfolds and every word of the Mission text turns white; waits until all of
+ * it has ended, and scrolls back to the top. The Evidence chain's flow, which
  * loops while it is in view, is the one motion that does not end. Tests that
  * read or photograph the page call this first: a pending element is hidden,
  * and axe skips hidden elements.
@@ -17,7 +18,7 @@ export async function revealAll(page: Page) {
       await pause();
     }
   });
-  await expect(page.locator("[data-pending]")).toHaveCount(0);
+  await expect(page.locator("[data-pending], [data-armed]")).toHaveCount(0);
   await page.waitForFunction(() =>
     document
       .getAnimations()
@@ -29,8 +30,9 @@ export async function revealAll(page: Page) {
 /**
  * Every element with scroll motion that is not in its final state: nothing
  * pending or still moving, apart from the Evidence chain's flow, revealed
- * elements fully opaque, drawn lines whole, and every Capture input ticked to
- * "Captured".
+ * elements fully opaque, drawn lines whole, every Capture input ticked to
+ * "Captured", the Mission title showing its words and every word of the
+ * Mission text white.
  */
 export function notInFinalState(page: Page) {
   return page.evaluate(() => {
@@ -52,6 +54,9 @@ export function notInFinalState(page: Page) {
     check(".draw-stroke", "stroke-dashoffset", "0px");
     check(".tick-done", "opacity", "1");
     check(".tick-todo", "opacity", "0");
+    check(".unfold-short", "display", "none");
+    check(".unfold-words", "visibility", "visible");
+    check("[data-word]", "color", "rgb(255, 255, 255)");
     return problems;
   });
 }

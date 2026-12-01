@@ -31,7 +31,16 @@ Every visible word on the site comes from this file. Move it into `content/site.
 - Primary button: "Join the pilot program" → `/pilot` [A]
 - Secondary button: "See how it works" → `#how-it-works` [A]
 
-### 2. Problem (id `why-bee`, bg-alt)
+### 2. Mission (bg)
+- All of this section's copy is [D]: Kian's draft, for his review.
+- Title: "BEE", which unfolds into "Building Energy Engine": each word after its own letter. The initials B, E and E are in brand yellow, the rest in white. [D]
+- This title is the one place the name is written "BEE" whatever {BRAND} says: there it stands for the three words (CLAUDE.md, rule 2).
+- For screen readers the title reads "BEE, Building Energy Engine", once, whatever it shows. [D]
+- Paragraph 1, the mission [D]: "Energy audits still run on notebooks, camera rolls and spreadsheets. An engineer walks the building, then rebuilds everything by hand into calculations and a report. Along the way, the link between each number and the nameplate, bill or reading behind it gets lost, and the next audit starts from zero. We exist to change that. Our mission is to take the repetitive work out of building energy audits, so engineers spend their time on judgment and every number traces back to its source."
+- Paragraph 2, the vision [D]: "Our vision is an energy record for every building that outlasts a single audit: its equipment, utility history, calculations and measures in one place, kept current as equipment is replaced and projects are completed. Owners and managers get results they can use for budgets, incentives and certification, and can come back to when plans change. An engineer reviews every result before it reaches them."
+- The title and the text are centred. The section has no nav link: the nav stays at four.
+
+### 3. Problem (id `why-bee`, bg-alt)
 - Eyebrow: "Today" [A]
 - Heading: "Building energy data is scattered." [A]
 - Label: "Illustrative example" [A]
@@ -55,7 +64,7 @@ Every visible word on the site comes from this file. Move it into `content/site.
   - "Spreadsheets and reports": "Separate files" · "Re-entered by hand" [A]
 - Closing line: "Kept in different places and re-entered by hand." [A], with a keyboard icon and the chip "4 sources · 0 links" [A]
 
-### 3. How it works (id `how-it-works`)
+### 4. How it works (id `how-it-works`)
 - Eyebrow: "How it works" [A]
 - Heading: "Collect. Calculate. Deliver." [D]
 - Label: "Illustrative example" [A]
@@ -68,7 +77,7 @@ Every visible word on the site comes from this file. Move it into `content/site.
   - Panel: four rows: "Executive summary", "Benchmark", "Measures", "Pathways" [D], each with a "—" value [A], and an "Awaiting review" tag [A]
 - Panel labels: "INPUTS" (Card 01), "ANALYSIS" (Card 02) and "REPORT" (Card 03, with the "Awaiting review" tag beside it) [A]
 
-### 4. Evidence chain (id `traceability`, bg-alt)
+### 5. Evidence chain (id `traceability`, bg-alt)
 - Eyebrow: "Traceability" [A]
 - Heading: "Every number has a source." [A]
 - Lead: "Seven steps from a site photo to a draft finding. Select any step to trace where it came from." [D]
@@ -85,7 +94,7 @@ Every visible word on the site comes from this file. Move it into `content/site.
 - For screen readers, each step names the steps it is based on: "Based on" [D], then their numbers and action words.
 - Button: "Pause animation", and "Play animation" while paused [D]
 
-### 5. Principles
+### 6. Principles
 - Heading: "Engineers decide. {BRAND} does the groundwork." [D]
 - Lead: "{BRAND} is designed so that:" [A]
 - "Every value is labelled" [A]: "Observed, assumed and calculated values are labelled separately." [A]
@@ -94,7 +103,7 @@ Every visible word on the site comes from this file. Move it into `content/site.
 - "Decisions are recorded" [D]: "Each engineering decision is saved with its reason, so every result can be traced and revisited." [D]
 - Value tags beside the titles: Observed, Assumed and Calculated; Calculated; Awaiting review [A]; none beside "Decisions are recorded" [D]
 
-### 6. Who it's for (id `buildings`, bg-alt)
+### 7. Who it's for (id `buildings`, bg-alt)
 - Eyebrow: "Who it's for" [D]
 - Heading: "Built first for offices and multi-unit residential buildings." [D]
 - Two large primary tiles, each a title and a line [D]:
@@ -103,14 +112,14 @@ Every visible word on the site comes from this file. Move it into `content/site.
 - A row titled "Owners usually start an audit for:" with four items [D]: "Certifications such as LEED and BOMA BEST" · "Incentive and funding applications" · "Emissions reduction targets" · "Capital planning and budgets"
 - A smaller, secondary row titled "Planned next" [D]: Government buildings · Schools and institutions · Hotels · Retail [D] · Industrial and warehouses · Arenas, pools and community centres [A, except "Retail"]
 
-### 7. Team (id `team`, only when `showTeam` is true)
+### 8. Team (id `team`, only when `showTeam` is true)
 - Eyebrow: "Founders" [D]
 - Heading: "Team" [A]
 - Card 1: "{NAME_1}" · "Co-Founder, Engineering & Building Energy Intelligence" [A title; name pending]
 - Card 2: "{NAME_2}" · "Co-Founder, Technology & Platform Development" [D title; name pending]
 - No other people. No photos until consent is given; use the initials on a card background meanwhile.
 
-### 8. Pilot band
+### 9. Pilot band
 - Heading: "Help shape {BRAND} on real buildings." [A]
 - Text: "We are looking for building owners, property managers and engineering firms to join our pilot program." [A], then, in the same paragraph, "We're starting with mid- and high-rise residential buildings." [D]
 - Button: "Apply for the pilot" → `/pilot` [A]
@@ -127,7 +136,7 @@ Every visible word on the site comes from this file. Move it into `content/site.
   - Work email* (email)
   - Organization* (text)
   - Role (select): Building owner · Property or facility manager · Engineering or energy firm · Other
-  - Building type (select): the eight building types from Home section 6: the two primary types, then the six planned next
+  - Building type (select): the eight building types from Home section 7: the two primary types, then the six planned next
   - Number of buildings (select): 1 · 2–5 · 6–20 · 20+
   - Message (textarea, optional, max 2,000 characters)
   - Hidden honeypot field, plus Turnstile
